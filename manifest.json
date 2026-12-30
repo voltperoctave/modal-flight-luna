@@ -1,0 +1,13 @@
+{
+    "package_name": "Modal Flight",
+    "id": "com.eventfieldaudio.modalflight.luna",
+    "title": "Modal Flight",
+    "version": "0.2.1",
+    "manufacturer": "EventField Audio",
+    "description": "Fly a musical universe, audition a saved flight and commit its performance to LUNA instrument tracks.",
+    "sdk_version": "0.2.1.31",
+    "min_luna_version": "3.1.1",
+    "engines": ["luna"],
+    "html": "index.html",
+    "target": "app"
+}

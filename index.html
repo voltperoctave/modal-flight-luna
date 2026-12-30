@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Modal Flight · EventField Audio</title>
+<link rel="stylesheet" href="cockpit.css">
+</head><body>
+<canvas id="sky" tabindex="0" aria-label="Flight controls. Drag to look and click to fire."></canvas>
+<header>
+<div class="brand"><i></i><div><strong>MODAL FLIGHT</strong><small>EVENTFIELD AUDIO</small></div></div>
+<div class="group"><select id="root" aria-label="Key centre"></select><select id="scale" aria-label="Scale"></select><button id="auto" aria-pressed="true">Flybys</button></div>
+<div class="group"><button id="reset">Reset</button><button id="help">?</button></div>
+</header>
+<div class="sound-legend" aria-hidden="true"><span>NOTE</span><span>MELODY</span><span>CHORD</span><span>MORPH</span></div>
+<label class="track-caption" for="track">EVENTFIELD / LUNA INSTRUMENT</label>
+<div id="telemetry"><span id="speed">0.0 m/s</span><span id="bpm"></span><span id="note"></span></div>
+<div id="touch"><button id="thrust">▲</button><button id="reverse">▼</button><button id="tilt">Tilt</button><button id="fire">Fire</button></div>
+<footer>
+<div class="bar"><div class="group"><button id="record">● Record</button><button id="preview" disabled>▶ Replay</button><span id="clock">00:00</span></div><div class="group"><button id="open">Open .flight</button><input hidden type="file" accept=".flight" id="file"><select id="source" aria-label="Part"><option value="-1">All parts</option></select></div></div>
+<div class="bar"><span id="status" role="status">Drop a .flight file anywhere</span><div class="group"><select id="track" aria-label="Destination instrument"><option value="">Choose instrument</option></select><button id="commit" disabled>Write at playhead</button></div></div>
+</footer>
+<div class="key-strip" aria-hidden="true"><span><kbd>WASD</kbd> Fly</span><span><kbd>Q / E</kbd> Altitude</span><span><kbd>Drag</kbd> Look</span><span><kbd>Click</kbd> Fire</span><span><kbd>Shift</kbd> Boost</span><span><kbd>Space</kbd> Fire</span></div>
+<dialog id="guide"><h2>Play the universe</h2><p>Drag to look. Fly with WASD, climb with E or descend with Q. Hold Shift to boost. Click a planet to play it, or use Space to fire straight ahead.</p><p>On a controller use both sticks to fly and aim, and the right trigger to fire. On touch screens, drag to steer and hold the arrows to travel.</p><p id="routing">Select a LUNA instrument to hear your flight. Record a pass or drop a Mac .flight file. Choose all parts or a single layer and write it to an empty range at the playhead. Repeat on another track to orchestrate individual parts.</p><p>Replay auditions the notes using the selected instrument. The original stereo mix stays in the Mac recording.</p><button id="close">Back to flight</button></dialog>
+<script src="vendor/luna.global.js"></script><script src="logic.js"></script>
+<script src="flight-data.js"></script><script src="scales.js"></script>
+<script src="cosmos.js"></script><script src="pilot.js"></script>
+<script src="metal-shaders.js"></script><script src="orbital.js"></script>
+<!-- luna-only -->
+<link rel="stylesheet" href="studio.css">
+<script src="performance.js"></script><script src="studio.js"></script>
+<!-- /luna-only -->
+<script src="main.js"></script></body></html>

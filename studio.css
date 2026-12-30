@@ -1,0 +1,28 @@
+#tools,#modes,#studio{position:fixed;z-index:5;font:12px -apple-system,BlinkMacSystemFont,sans-serif;color:#dcefff}
+#tools,#modes{display:flex;gap:5px;top:76px}
+#tools{right:28px}#modes{left:50%;transform:translateX(-50%);white-space:nowrap}
+#tools button,#modes button,#studio button,#studio select{font:600 11px ui-monospace,Menlo,monospace;background:#071724e8;border:1px solid #69d9f54f;padding:7px 10px;border-radius:7px}
+#tools [aria-pressed=true],#tools [aria-expanded=true],#modes [aria-pressed=true],#studio [aria-pressed=true]{color:#84edff;background:#113c50e8;border-color:#59d7f799}
+#tools #loops[aria-pressed=true]{color:#ffbb72;border-color:#ffbb72}
+#syncState{position:absolute;top:36px;width:100%;text-align:center;color:#ffca89;font:600 11px ui-monospace,monospace;text-shadow:0 1px 4px black}
+#studio{right:22px;top:114px;bottom:32px;width:min(345px,94vw);overflow:auto;background:#06121ef7;border:1px solid #6ccce757;box-shadow:0 14px 48px #0008;border-radius:14px;padding:0 16px 16px}
+#studio nav{display:flex;gap:6px;position:sticky;top:0;padding:14px 0;background:#06121e;z-index:1}
+#studio #dismiss{margin-left:auto}
+#studio h3{font:600 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.3px;color:#7de9ff;border-top:1px solid #71c4da33;padding-top:14px;margin:14px 0 7px}
+#studio label{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:36px}
+#studio select{max-width:54%;padding:5px 7px}
+#studio input{margin-left:auto;accent-color:#65dfef}
+#studio input[type=range]{width:34%}
+#studio output{min-width:46px;text-align:right;color:#ffc68d}
+#studio p{line-height:1.5;color:#a5c1d6;margin:9px 0 14px}
+#studio #feedback{color:#ffc68d;position:sticky;bottom:0;background:#06121e}
+#studio #strip>select{display:block;width:100%;max-width:none;margin:10px 0}
+#review form{margin-top:18px}
+#review [value=write]{color:#82f1ff}
+@media(max-width:960px){#modes{top:112px}#tools{right:12px}body.luna #track{font-size:16px}}
+@media(max-width:799px),(max-height:519px),(pointer:coarse){
+ #tools,#modes{top:64px}#modes{left:10px;transform:none}#tools{right:10px}
+ #tools button,#modes button{font-size:10px;padding:6px}
+ #studio{top:98px;bottom:8px;right:8px}
+ body.luna #telemetry{top:113px}
+}
