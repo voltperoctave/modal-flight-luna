@@ -1,0 +1,40 @@
+name: Publish Modal Flight 0.2.1
+on:
+  push:
+    branches: [publish-v0.2.1]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'voltperoctave/modal-flight-luna' && github.actor == 'voltperoctave'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify package and publish the regular release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: voltperoctave/modal-flight-luna
+        run: |
+          set -eu
+          test "$(gh api repos/$GH_REPO/commits/main --jq .sha)" = "8bae1e3e20097ed9fad21a2b871f177a0d8c3782"
+          gh api repos/$GH_REPO/git/blobs/26c5fdb1fd53b171facff926ba371c7d70dcd506 --jq .content | base64 -d > modal-flight-luna.lunaaddon
+          echo '06f62df10d92719a8b3e24bbda1a6cb43c48830d50fc02494adc9e4462325373  modal-flight-luna.lunaaddon' | sha256sum -c -
+          cat > notes.md <<'NOTES'
+          Fly through a musical universe and turn your route into editable MIDI in LUNA. Play the objects yourself in Free Flight or let Observatory generate an evolving performance.
+
+          ## What's included
+
+          - Layer up to 16 loops with separate timing for notes, chords, pulsars and more.
+          - Follow the session tempo and supported chords on the LUNA chord ruler.
+          - Route different parts to different instruments and write MIDI clips at the playhead.
+          - Replay a saved `.flight` file or turn your flight path into pan automation.
+
+          ## Installation
+
+          1. Download **modal-flight-luna.lunaaddon** under Assets and open it in LUNA 3.1.1 or later.
+          2. Load a software instrument on a LUNA instrument track. The add-on generates MIDI and uses your instrument for sound.
+          3. Open **Add Ons → Apps → Modal Flight**, choose the track and click a planet. Hold **L** and click to loop it.
+
+          [Flight guide](https://github.com/voltperoctave/modal-flight-luna#readme) · [EventField Audio](https://www.eventfieldaudio.com/modal-flight/)
+          NOTES
+          gh release create v0.2.1 modal-flight-luna.lunaaddon --target 8bae1e3e20097ed9fad21a2b871f177a0d8c3782 --title "Modal Flight for LUNA 0.2.1" --notes-file notes.md --latest --prerelease=false
